@@ -78,7 +78,28 @@ def view_sessions():
 
 
 def show_summary():
-    print("\nStudy summary will be available in Phase 3.")
+    print("\n===== STUDY TIME SUMMARY =====")
+
+    if not os.path.exists(CSV_FILE):
+        print("No study sessions found.")
+        return
+
+    import pandas as pd
+
+    df = pd.read_csv(CSV_FILE)
+
+    if df.empty:
+        print("No study sessions found.")
+        return
+
+    total_hours = df["Hours"].sum()
+    average_hours = df["Hours"].mean()
+
+    print(f"Total Study Hours: {total_hours:.2f}")
+    print(f"Average Study Hours: {average_hours:.2f}")
+
+    print("\nSubject-wise Study Hours:")
+    print(df.groupby("Subject")["Hours"].sum())
 
 
 def display_charts():
