@@ -121,21 +121,27 @@ def display_charts():
     # Subject-wise Bar Chart
     subject_hours = df.groupby("Subject")["Hours"].sum()
 
+    plt.figure()
     subject_hours.plot(kind="bar", title="Subject-wise Study Hours")
     plt.xlabel("Subject")
     plt.ylabel("Hours")
     plt.tight_layout()
+    plt.savefig("subjectbarchart.png")
     plt.show()
+    plt.close()
 
     # Daily Line Chart
     daily_hours = df.groupby("Date")["Hours"].sum()
 
+    plt.figure()
     daily_hours.plot(kind="line", marker="o", title="Daily Study Hours")
     plt.xlabel("Date")
     plt.ylabel("Hours")
     plt.xticks(rotation=45)
     plt.tight_layout()
+    plt.savefig("dailylinechart.png")
     plt.show()
+    plt.close()
 
 
 def show_menu():
@@ -170,4 +176,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
