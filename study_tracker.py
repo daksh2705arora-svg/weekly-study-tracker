@@ -1,5 +1,89 @@
 
-# Weekly Study Time Tracker
+import csv
+import os
+
+
+CSV_FILE = "study_log.csv"
+
+
+class StudySession:
+    def __init__(self, date, day, subject, hours):
+        self.date = date
+        self.day = day
+        self.subject = subject
+        self.hours = hours
+
+
+def add_session():
+    print("\n===== ADD STUDY SESSION =====")
+
+    date = input("Enter date (YYYY-MM-DD): ")
+    day = input("Enter day: ")
+    subject = input("Enter subject: ")
+
+    try:
+        hours = float(input("Enter study hours: "))
+
+        if hours <= 0:
+            print("Study hours must be greater than zero.")
+            return
+
+    except ValueError:
+        print("Please enter a valid number of hours.")
+        return
+
+    session = StudySession(date, day, subject, hours)
+
+    file_exists = os.path.exists(CSV_FILE)
+
+    with open(CSV_FILE, "a", newline="") as file:
+        writer = csv.writer(file)
+
+        if not file_exists or os.path.getsize(CSV_FILE) == 0:
+            writer.writerow(["Date", "Day", "Subject", "Hours"])
+
+        writer.writerow([
+            session.date,
+            session.day,
+            session.subject,
+            session.hours
+        ])
+
+    print("Study session saved successfully!")
+
+
+def view_sessions():
+    print("\n===== SAVED STUDY SESSIONS =====")
+
+    if not os.path.exists(CSV_FILE):
+        print("No study sessions found.")
+        return
+
+    with open(CSV_FILE, "r") as file:
+        reader = csv.reader(file)
+        next(reader, None)
+
+        found = False
+
+        for row in reader:
+            if row:
+                print(
+                    f"Date: {row[0]} | Day: {row[1]} | "
+                    f"Subject: {row[2]} | Hours: {row[3]}"
+                )
+                found = True
+
+        if not found:
+            print("No study sessions found.")
+
+
+def show_summary():
+    print("\nStudy summary will be available in Phase 3.")
+
+
+def display_charts():
+    print("\nCharts will be available in Phase 4.")
+
 
 def show_menu():
     print("\n===== WEEKLY STUDY TIME TRACKER =====")
@@ -10,25 +94,10 @@ def show_menu():
     print("5. Exit")
 
 
-def add_session():
-    print("Add Study Session feature will be available soon.")
-
-
-def view_sessions():
-    print("View Saved Sessions feature will be available soon.")
-
-
-def show_summary():
-    print("Study Summary feature will be available soon.")
-
-
-def display_charts():
-    print("Charts feature will be available soon.")
-
-
 def main():
     while True:
         show_menu()
+
         choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
@@ -43,8 +112,9 @@ def main():
             print("Thank you for using Weekly Study Time Tracker!")
             break
         else:
-            print("Invalid choice! Please enter a number between 1 and 5.")
+            print("Invalid choice! Please enter 1-5.")
 
 
 if __name__ == "__main__":
     main()
+
