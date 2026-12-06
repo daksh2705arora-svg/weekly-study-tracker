@@ -103,7 +103,39 @@ def show_summary():
 
 
 def display_charts():
-    print("\nCharts will be available in Phase 4.")
+    import pandas as pd
+    import matplotlib.pyplot as plt
+
+    print("\n===== STUDY TIME CHARTS =====")
+
+    if not os.path.exists(CSV_FILE):
+        print("No study sessions found.")
+        return
+
+    df = pd.read_csv(CSV_FILE)
+
+    if df.empty:
+        print("No study data available.")
+        return
+
+    # Subject-wise Bar Chart
+    subject_hours = df.groupby("Subject")["Hours"].sum()
+
+    subject_hours.plot(kind="bar", title="Subject-wise Study Hours")
+    plt.xlabel("Subject")
+    plt.ylabel("Hours")
+    plt.tight_layout()
+    plt.show()
+
+    # Daily Line Chart
+    daily_hours = df.groupby("Date")["Hours"].sum()
+
+    daily_hours.plot(kind="line", marker="o", title="Daily Study Hours")
+    plt.xlabel("Date")
+    plt.ylabel("Hours")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.show()
 
 
 def show_menu():
