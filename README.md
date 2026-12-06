@@ -47,3 +47,11 @@ weekly-study-tracker/
 
 ## Author
 Daksh Arora
+
+## Study Charts
+
+### Subject-wise Study Hours
+![Subject Bar Chart](subjectbarchart.png)
+
+### Daily Study Hours
+![Daily Line Chart](dailylinechart.png)
